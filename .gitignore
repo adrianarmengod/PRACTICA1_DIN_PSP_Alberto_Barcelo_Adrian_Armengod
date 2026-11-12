@@ -23,3 +23,11 @@
 *.m4a
 *.aac
 *.wma
+
+# Visual Studio / .NET
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+

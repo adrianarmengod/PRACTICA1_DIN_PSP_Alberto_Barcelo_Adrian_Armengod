@@ -1,0 +1,110 @@
+<Window x:Class="GestionEscuela_Adrian_Alberto.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GestionEscuela_Adrian_Alberto"
+        mc:Ignorable="d"
+        Title="Gestión Escuela" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Archivo">
+                <MenuItem Header="Recargar datos" Command="{Binding CargarCommand}"/>
+                <MenuItem Header="Salir" Command="{Binding SalirCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Top" Background="Khaki" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="/Images/Logo_Escuela.jpeg" Height="50" Margin="0,0,15,0"/>
+                <Label Content="Gestión de Alumnos" Foreground="White" FontSize="22" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="{Binding Mensaje}"/>
+        </StatusBar>
+
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="380"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Header="Alumnos" Margin="0,0,10,0">
+                <DataGrid ItemsSource="{Binding Alumnos}" SelectedItem="{Binding AlumnoSeleccionado, Mode=TwoWay}"
+                          AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="DNI" Binding="{Binding Dni}" Width="90"/>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                        <DataGridTextColumn Header="Apellidos" Binding="{Binding Apellidos}" Width="*"/>
+                        <DataGridTextColumn Header="Nacimiento" Binding="{Binding FechaNacimiento}" Width="90"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                        <DataGridTextColumn Header="Curso" Binding="{Binding Curso.Nombre}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="0" Grid.Column="1" Header="Datos del alumno" Margin="0,0,0,10">
+                <StackPanel Margin="5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Grid.Column="0" Content="DNI:"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Margin="5" Height="25"
+                                 Text="{Binding Dni, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Grid.Row="1" Grid.Column="0" Content="Nombre:"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Margin="5" Height="25"
+                                 Text="{Binding Nombre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Grid.Row="2" Grid.Column="0" Content="Apellidos:"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Margin="5" Height="25"
+                                 Text="{Binding Apellidos, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Grid.Row="3" Grid.Column="0" Content="Email:"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" Margin="5" Height="25"
+                                 Text="{Binding Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <Label Grid.Row="4" Grid.Column="0" Content="F. nacimiento:"/>
+                        <DatePicker Grid.Row="4" Grid.Column="1" Margin="5"
+                                    SelectedDate="{Binding FechaNacimiento, Mode=TwoWay}"/>
+
+                        <Label Grid.Row="5" Grid.Column="0" Content="Curso:"/>
+                        <ComboBox Grid.Row="5" Grid.Column="1" Margin="5"
+                                  ItemsSource="{Binding Cursos}" DisplayMemberPath="Nombre"
+                                  SelectedItem="{Binding CursoSeleccionado, Mode=TwoWay}"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button Content="Nuevo" Width="80" Margin="5" Command="{Binding NuevoCommand}"/>
+                        <Button Content="Guardar" Width="80" Margin="5" Command="{Binding GuardarCommand}"/>
+                        <Button Content="Modificar" Width="80" Margin="5" Command="{Binding ModificarCommand}"/>
+                        <Button Content="Borrar" Width="80" Margin="5" Command="{Binding BorrarCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Grid.Column="1" Header="Notas del alumno">
+                <ListBox ItemsSource="{Binding Notas}" Margin="5"/>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
