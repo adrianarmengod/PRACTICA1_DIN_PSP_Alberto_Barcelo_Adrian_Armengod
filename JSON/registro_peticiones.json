@@ -1,0 +1,22 @@
+[
+  {
+    "idPeticion": "SOL-20261127-101503",
+    "fechaRecepcion": "2026-11-27T10:15:03.412",
+    "tipoOperacion": "CalcularNotaMedia",
+    "estadoFinal": "Procesada correctamente",
+    "detalle": "",
+    "errorTecnico": "",
+    "jsonRecibido": "{\"idSolicitud\":\"SOL-20261127-101503\",\"operacion\":\"CalcularNotaMedia\",\"alumno\":{\"id\":1,\"nombre\":\"Lucía\",\"apellidos\":\"Martínez Gómez\"},\"evaluacion\":\"1ª Evaluación\",\"notas\":[{\"asignatura\":\"Matemáticas\",\"nota\":7.5},{\"asignatura\":\"Lengua\",\"nota\":8.0},{\"asignatura\":\"Inglés\",\"nota\":6.5}]}",
+    "jsonEnviado": "{\"idSolicitud\":\"SOL-20261127-101503\",\"estado\":\"Procesada correctamente\",\"detalleError\":null,\"notaMedia\":7.33,\"clasificacion\":\"Notable\",\"resultados\":[{\"asignatura\":\"Matemáticas\",\"nota\":7.5,\"clasificacion\":\"Notable\"},{\"asignatura\":\"Lengua\",\"nota\":8.0,\"clasificacion\":\"Notable\"},{\"asignatura\":\"Inglés\",\"nota\":6.5,\"clasificacion\":\"Aprobado\"}]}"
+  },
+  {
+    "idPeticion": "SOL-20261127-101722",
+    "fechaRecepcion": "2026-11-27T10:17:22.058",
+    "tipoOperacion": "CalcularNotaMedia",
+    "estadoFinal": "Error de validación",
+    "detalle": "Campo 'notas': No hay notas para calcular la media.",
+    "errorTecnico": "",
+    "jsonRecibido": "{\"idSolicitud\":\"SOL-20261127-101722\",\"operacion\":\"CalcularNotaMedia\",\"alumno\":{\"id\":5,\"nombre\":\"Elena\",\"apellidos\":\"Navarro Díaz\"},\"evaluacion\":\"2ª Evaluación\",\"notas\":[]}",
+    "jsonEnviado": "{\"idSolicitud\":\"SOL-20261127-101722\",\"estado\":\"Error de validación\",\"detalleError\":\"Campo 'notas': No hay notas para calcular la media.\",\"notaMedia\":0,\"clasificacion\":\"\",\"resultados\":[]}"
+  }
+]
