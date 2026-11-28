@@ -1,4 +1,4 @@
--- Solo hace falta si ya teníais la base de datos creada antes de añadir la tabla Informes.
+
 USE escuela;
 
 CREATE TABLE IF NOT EXISTS Informes (

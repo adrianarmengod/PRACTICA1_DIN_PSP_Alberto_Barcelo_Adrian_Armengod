@@ -60,8 +60,7 @@ CREATE TABLE Notas (
 
 
 
--- Informes que devuelve la App 2 (se guardan desde la App 1)
--- Relación 1:N con Alumnos. Si se borra un alumno se borran sus informes.
+
 CREATE TABLE Informes (
     Id INT PRIMARY KEY AUTO_INCREMENT,
     IdSolicitud VARCHAR(30) NOT NULL UNIQUE,
