@@ -1,24 +1,24 @@
 {
-  "idSolicitud": "SOL-20261127-101503",
+  "idSolicitud": "SOL-20261128193835",
   "operacion": "CalcularNotaMedia",
   "alumno": {
     "id": 1,
-    "nombre": "Lucía",
-    "apellidos": "Martínez Gómez"
+    "nombre": "Maria",
+    "apellidos": "Mart\u00EDnez G\u00F3mez"
   },
-  "evaluacion": "1ª Evaluación",
+  "evaluacion": "1\u00AA Evaluaci\u00F3n",
   "notas": [
     {
-      "asignatura": "Matemáticas",
-      "nota": 7.5
+      "asignatura": "Matem\u00E1ticas",
+      "nota": 7.50
     },
     {
       "asignatura": "Lengua",
-      "nota": 8.0
+      "nota": 8.00
     },
     {
-      "asignatura": "Inglés",
-      "nota": 6.5
+      "asignatura": "Ingl\u00E9s",
+      "nota": 6.50
     }
   ]
 }
