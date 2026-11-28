@@ -8,10 +8,10 @@ namespace GestionEscuela_Adrian_Alberto
         public DbSet<Curso> Cursos { get; set; }
         public DbSet<Asignatura> Asignaturas { get; set; }
         public DbSet<Nota> Notas { get; set; }
+        public DbSet<Profesor> Profesores { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-            => optionsBuilder.UseMySql("server=localhost;database=escuela;user=root;password=1234",
-                Microsoft.EntityFrameworkCore.ServerVersion.Parse("9.4.0-mysql"));
+            => optionsBuilder.UseMySQL("server=localhost;database=escuela;user=root;password=1234");
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

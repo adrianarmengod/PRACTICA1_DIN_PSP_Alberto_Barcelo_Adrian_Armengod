@@ -88,6 +88,7 @@ namespace GestionEscuela_Adrian_Alberto
         public ICommand ModificarCommand { get; set; }
         public ICommand BorrarCommand { get; set; }
         public ICommand SalirCommand { get; set; }
+        public ICommand ProfesoresCommand { get; set; }
 
         public MainWindow()
         {
@@ -99,6 +100,7 @@ namespace GestionEscuela_Adrian_Alberto
             ModificarCommand = new RelayCommand(Modificar);
             BorrarCommand = new RelayCommand(Borrar);
             SalirCommand = new RelayCommand(Salir);
+            ProfesoresCommand = new RelayCommand(AbrirProfesores);
 
             DataContext = this;
 
@@ -301,6 +303,12 @@ namespace GestionEscuela_Adrian_Alberto
         private void Salir()
         {
             Application.Current.Shutdown();
+        }
+
+        private void AbrirProfesores()
+        {
+            ProfesoresWindow ventana = new ProfesoresWindow();
+            ventana.ShowDialog();
         }
     }
 }
