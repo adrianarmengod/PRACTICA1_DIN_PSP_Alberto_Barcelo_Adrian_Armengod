@@ -9,6 +9,7 @@ namespace GestionEscuela_Adrian_Alberto
         public DbSet<Asignatura> Asignaturas { get; set; }
         public DbSet<Nota> Notas { get; set; }
         public DbSet<Profesor> Profesores { get; set; }
+        public DbSet<Informe> Informes { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
             => optionsBuilder.UseMySQL("server=localhost;database=escuela;user=root;password=1234");
@@ -16,6 +17,11 @@ namespace GestionEscuela_Adrian_Alberto
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Nota>().HasKey(n => new { n.AlumnoId, n.AsignaturaId, n.Evaluacion });
+
+            modelBuilder.Entity<Alumno>(entity =>
+            {
+                entity.Property(e => e.FechaNacimiento).HasColumnType("date");
+            });
         }
     }
 }

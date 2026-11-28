@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GestionEscuela_Adrian_Alberto"
         mc:Ignorable="d"
-        Title="Gestión Escuela" Height="650" Width="1100"
+        Title="Gestión Escuela" Height="760" Width="1100"
         WindowStartupLocation="CenterScreen">
 
     <DockPanel>
@@ -33,21 +33,22 @@
         <Grid Margin="10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="380"/>
+                <ColumnDefinition Width="400"/>
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <GroupBox Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Header="Alumnos" Margin="0,0,10,0">
+            <GroupBox Grid.Row="0" Grid.RowSpan="3" Grid.Column="0" Header="Alumnos" Margin="0,0,10,0">
                 <DataGrid ItemsSource="{Binding Alumnos}" SelectedItem="{Binding AlumnoSeleccionado, Mode=TwoWay}"
-                          AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+                          AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Margin="5">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="DNI" Binding="{Binding Dni}" Width="90"/>
                         <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
                         <DataGridTextColumn Header="Apellidos" Binding="{Binding Apellidos}" Width="*"/>
-                        <DataGridTextColumn Header="Nacimiento" Binding="{Binding FechaNacimiento}" Width="90"/>
+                        <DataGridTextColumn Header="Nacimiento" Binding="{Binding FechaNacimiento, StringFormat=\{0:dd/MM/yyyy\}}" Width="90"/>
                         <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
                         <DataGridTextColumn Header="Curso" Binding="{Binding Curso.Nombre}" Width="80"/>
                     </DataGrid.Columns>
@@ -105,8 +106,20 @@
                 </StackPanel>
             </GroupBox>
 
-            <GroupBox Grid.Row="1" Grid.Column="1" Header="Notas del alumno">
+            <GroupBox Grid.Row="1" Grid.Column="1" Header="Notas del alumno" Margin="0,0,0,10">
                 <ListBox ItemsSource="{Binding Notas}" Margin="5"/>
+            </GroupBox>
+
+            <GroupBox Grid.Row="2" Grid.Column="1" Header="Informes de la aplicación 2">
+                <DockPanel Margin="5">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                        <ComboBox Width="130" Margin="0,0,10,0"
+                                  ItemsSource="{Binding Evaluaciones}"
+                                  SelectedItem="{Binding EvaluacionSeleccionada, Mode=TwoWay}"/>
+                        <Button Content="Calcular nota media" Width="150" Command="{Binding CalcularMediaCommand}"/>
+                    </StackPanel>
+                    <ListBox ItemsSource="{Binding Informes}"/>
+                </DockPanel>
             </GroupBox>
         </Grid>
     </DockPanel>

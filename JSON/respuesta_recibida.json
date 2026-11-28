@@ -1,0 +1,24 @@
+{
+  "idSolicitud": "SOL-20261127-101503",
+  "estado": "Procesada correctamente",
+  "detalleError": "",
+  "notaMedia": 7.33,
+  "clasificacion": "Notable",
+  "resultados": [
+    {
+      "asignatura": "Matemáticas",
+      "nota": 7.5,
+      "clasificacion": "Notable"
+    },
+    {
+      "asignatura": "Lengua",
+      "nota": 8.0,
+      "clasificacion": "Notable"
+    },
+    {
+      "asignatura": "Inglés",
+      "nota": 6.5,
+      "clasificacion": "Aprobado"
+    }
+  ]
+}
