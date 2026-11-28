@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
     public class ViewModelBase : INotifyPropertyChanged
     {

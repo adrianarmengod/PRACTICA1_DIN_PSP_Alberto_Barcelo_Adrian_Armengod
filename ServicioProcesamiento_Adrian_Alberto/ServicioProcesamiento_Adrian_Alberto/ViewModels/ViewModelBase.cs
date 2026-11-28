@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.ViewModels
 {
     public class ViewModelBase : INotifyPropertyChanged
     {

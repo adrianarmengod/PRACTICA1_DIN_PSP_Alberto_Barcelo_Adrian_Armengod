@@ -1,7 +1,7 @@
 using System.IO;
 using System.Windows;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.Views
 {
     public partial class LoginWindow : Window
     {

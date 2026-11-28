@@ -1,10 +1,12 @@
+using ServicioProcesamiento.Models;
+using ServicioProcesamiento.Views;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Input;
 
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {

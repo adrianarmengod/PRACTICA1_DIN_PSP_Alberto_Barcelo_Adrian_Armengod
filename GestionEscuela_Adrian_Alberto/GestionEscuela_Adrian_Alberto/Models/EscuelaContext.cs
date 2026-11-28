@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.Models
 {
     public class EscuelaContext : DbContext
     {

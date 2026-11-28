@@ -1,6 +1,7 @@
+using ServicioProcesamiento.Models;
 using System.Windows;
 
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.Views
 {
     public partial class DetalleWindow : Window
     {

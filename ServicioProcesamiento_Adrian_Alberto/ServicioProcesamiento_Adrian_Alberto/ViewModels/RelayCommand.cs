@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.ViewModels
 {
     public class RelayCommand : ICommand
     {

@@ -1,7 +1,8 @@
+using GestionEscuela_Adrian_Alberto.Models;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
     public class ProfesoresViewModel : ViewModelBase
     {

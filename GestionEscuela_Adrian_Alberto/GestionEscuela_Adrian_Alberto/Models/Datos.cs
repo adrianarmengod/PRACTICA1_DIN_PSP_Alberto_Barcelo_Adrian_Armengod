@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace ServicioProcesamiento
+namespace GestionEscuela_Adrian_Alberto.Models
 {
     public class AlumnoSolicitud
     {

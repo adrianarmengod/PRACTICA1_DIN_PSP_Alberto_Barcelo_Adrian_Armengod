@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
     public class RelayCommand : ICommand
     {

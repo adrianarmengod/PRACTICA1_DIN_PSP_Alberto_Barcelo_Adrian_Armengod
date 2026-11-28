@@ -1,6 +1,6 @@
 using System.Windows;
 
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.Views
 {
     public partial class AcercaDeWindow : Window
     {

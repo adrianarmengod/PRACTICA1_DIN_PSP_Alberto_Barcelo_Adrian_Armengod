@@ -1,9 +1,11 @@
+using GestionEscuela_Adrian_Alberto.Models;
+using GestionEscuela_Adrian_Alberto.Views;
 using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
 
-namespace GestionEscuela_Adrian_Alberto
+namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {

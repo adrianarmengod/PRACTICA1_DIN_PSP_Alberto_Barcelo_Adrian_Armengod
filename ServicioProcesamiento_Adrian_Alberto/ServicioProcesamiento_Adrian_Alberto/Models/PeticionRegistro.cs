@@ -1,4 +1,4 @@
-namespace ServicioProcesamiento
+namespace ServicioProcesamiento.Models
 {
     public class PeticionRegistro
     {

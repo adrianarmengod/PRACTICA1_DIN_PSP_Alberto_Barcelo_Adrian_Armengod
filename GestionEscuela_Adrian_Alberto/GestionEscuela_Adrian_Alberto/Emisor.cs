@@ -1,3 +1,4 @@
+using GestionEscuela_Adrian_Alberto.Models;
 using System.IO;
 using System.IO.Pipes;
 using System.Text.Json;
