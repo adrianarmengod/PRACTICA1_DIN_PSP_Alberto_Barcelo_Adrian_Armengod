@@ -4,11 +4,14 @@ using System.Windows.Input;
 
 namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
+    // ViewModel de la ventana de profesores: CRUD de profesores
     public class ProfesoresViewModel : ViewModelBase
     {
+        // Lista de profesores del DataGrid
         public ObservableCollection<Profesor> Profesores { get; set; } = new ObservableCollection<Profesor>();
 
 
+        // Profesor seleccionado en el DataGrid (SelectedItem)
         private Profesor? profesorSeleccionado;
         public Profesor? ProfesorSeleccionado
         {
@@ -21,6 +24,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Propiedades enlazadas al formulario
         private string dni = "";
         public string Dni
         {
@@ -56,6 +60,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             set { especialidad = value; OnPropertyChanged("Especialidad"); }
         }
 
+        // Texto de la barra de estado
         private string mensaje = "";
         public string Mensaje
         {
@@ -64,11 +69,13 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Comandos de los botones
         public ICommand NuevoCommand { get; }
         public ICommand GuardarCommand { get; }
         public ICommand ModificarCommand { get; }
         public ICommand BorrarCommand { get; }
 
+        // Constructor: crea los comandos y carga los profesores
         public ProfesoresViewModel()
         {
             NuevoCommand = new RelayCommand(_ => Limpiar());
@@ -80,6 +87,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Carga los profesores de la base de datos
         private void Cargar()
         {
             try
@@ -101,6 +109,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Pasa el profesor seleccionado al formulario
         private void RellenarFormulario()
         {
             if (ProfesorSeleccionado == null)
@@ -115,6 +124,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             Especialidad = ProfesorSeleccionado.Especialidad ?? "";
         }
 
+        // Vacía el formulario para crear un profesor nuevo
         private void Limpiar()
         {
             ProfesorSeleccionado = null;
@@ -126,6 +136,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Comprueba los datos antes de guardar o modificar
         private bool Validar(int idProfesor)
         {
             if (Dni.Length != 9)
@@ -145,6 +156,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
 
             using var db = new EscuelaContext();
+            // El DNI no se puede repetir
             if (db.Profesores.Any(p => p.Dni == Dni && p.Id != idProfesor))
             {
                 Mensaje = "Ya existe un profesor con ese DNI.";
@@ -154,6 +166,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             return true;
         }
 
+        // Copia los datos del formulario al profesor
         private void PasarDatos(Profesor profesor)
         {
             profesor.Dni = Dni;
@@ -164,6 +177,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Crea un profesor nuevo
         private void Guardar()
         {
             if (!Validar(0))
@@ -189,6 +203,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Modifica el profesor seleccionado
         private void Modificar()
         {
             if (ProfesorSeleccionado == null)
@@ -220,6 +235,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Borra el profesor (sus cursos y asignaturas se quedan sin profesor por el ON DELETE SET NULL)
         private void Borrar()
         {
             if (ProfesorSeleccionado == null)

@@ -2,6 +2,8 @@ using System.Text.Json.Serialization;
 
 namespace GestionEscuela_Adrian_Alberto.Models
 {
+    // Clases que se convierten a JSON para enviar y recibir por la tubería
+    // Datos del alumno que se envían
     public class AlumnoSolicitud
     {
         [JsonPropertyName("id")]
@@ -14,6 +16,7 @@ namespace GestionEscuela_Adrian_Alberto.Models
         public string Apellidos { get; set; } = "";
     }
 
+    // Una nota que se envía
     public class NotaSolicitud
     {
         [JsonPropertyName("asignatura")]
@@ -23,6 +26,7 @@ namespace GestionEscuela_Adrian_Alberto.Models
         public decimal Nota { get; set; }
     }
 
+    // Solicitud que la aplicación 1 envía a la aplicación 2
     public class Solicitud
     {
         [JsonPropertyName("idSolicitud")]
@@ -41,12 +45,14 @@ namespace GestionEscuela_Adrian_Alberto.Models
         public List<NotaSolicitud> Notas { get; set; } = new List<NotaSolicitud>();
     }
 
+    // Nota con su calificación (hereda de NotaSolicitud para no repetir datos)
     public class ResultadoNota : NotaSolicitud
     {
         [JsonPropertyName("clasificacion")]
         public string Clasificacion { get; set; } = "";
     }
 
+    // Respuesta que devuelve la aplicación 2
     public class Respuesta
     {
         [JsonPropertyName("idSolicitud")]

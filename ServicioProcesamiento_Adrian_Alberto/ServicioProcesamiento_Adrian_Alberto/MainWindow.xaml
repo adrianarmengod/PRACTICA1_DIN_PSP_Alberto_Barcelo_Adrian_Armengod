@@ -5,6 +5,7 @@
         WindowStartupLocation="CenterScreen">
 
     <DockPanel>
+        <!-- Menú -->
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="Archivo">
                 <MenuItem Header="Salir" Command="{Binding SalirCommand}"/>
@@ -14,14 +15,17 @@
             </MenuItem>
         </Menu>
 
+        <!-- Barra de estado -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem Content="{Binding Estado}"/>
         </StatusBar>
 
+        <!-- Botón para ver el detalle -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10,0,10,10">
             <Button Content="Ver detalle" Width="100" Command="{Binding VerDetalleCommand}"/>
         </StackPanel>
 
+        <!-- Registro de peticiones -->
         <GroupBox Header="Registro de peticiones" Margin="10">
             <DataGrid ItemsSource="{Binding Peticiones}"
                       SelectedItem="{Binding PeticionSeleccionada, Mode=TwoWay}"

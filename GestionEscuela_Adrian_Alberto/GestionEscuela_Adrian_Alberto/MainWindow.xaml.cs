@@ -8,6 +8,7 @@ namespace GestionEscuela_Adrian_Alberto
         public MainWindow()
         {
             InitializeComponent();
+            // La ventana se enlaza con su ViewModel
             this.DataContext = new MainViewModel();
         }
     }

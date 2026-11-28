@@ -9,6 +9,7 @@ namespace ServicioProcesamiento.Views
             InitializeComponent();
         }
 
+        // Cierra la ventana
         private void Cerrar_Click(object sender, RoutedEventArgs e)
         {
             Close();

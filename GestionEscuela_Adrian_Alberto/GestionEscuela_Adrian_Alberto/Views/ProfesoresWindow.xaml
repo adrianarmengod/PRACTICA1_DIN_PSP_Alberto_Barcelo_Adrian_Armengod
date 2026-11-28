@@ -9,6 +9,7 @@
         WindowStartupLocation="CenterScreen">
 
     <DockPanel>
+        <!-- Cabecera con el logo -->
         <Border DockPanel.Dock="Top" Background="Khaki" Padding="10">
             <StackPanel Orientation="Horizontal">
                 <Image Source="/Images/Logo_Escuela.jpeg" Height="50" Margin="0,0,15,0"/>
@@ -16,6 +17,7 @@
             </StackPanel>
         </Border>
 
+        <!-- Barra de estado -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem Content="{Binding Mensaje}"/>
         </StatusBar>
@@ -26,6 +28,7 @@
                 <ColumnDefinition Width="380"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Lista de profesores -->
             <GroupBox Grid.Column="0" Header="Profesores" Margin="0,0,10,0">
                 <DataGrid ItemsSource="{Binding Profesores}" SelectedItem="{Binding ProfesorSeleccionado, Mode=TwoWay}"
                           AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
@@ -39,6 +42,7 @@
                 </DataGrid>
             </GroupBox>
 
+            <!-- Formulario del profesor -->
             <GroupBox Grid.Column="1" Header="Datos del profesor" VerticalAlignment="Top">
                 <StackPanel Margin="5">
                     <Grid>
@@ -75,6 +79,7 @@
                                  Text="{Binding Especialidad, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                     </Grid>
 
+                    <!-- Botones del CRUD -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="Nuevo" Width="80" Margin="5" Command="{Binding NuevoCommand}"/>
                         <Button Content="Guardar" Width="80" Margin="5" Command="{Binding GuardarCommand}"/>

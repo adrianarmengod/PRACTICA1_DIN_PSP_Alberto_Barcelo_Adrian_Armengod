@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GestionEscuela_Adrian_Alberto.Models
 {
+    // Clase de la tabla informes: guarda la nota media que devuelve la aplicación 2
     [Table("informes")]
     public class Informe
     {

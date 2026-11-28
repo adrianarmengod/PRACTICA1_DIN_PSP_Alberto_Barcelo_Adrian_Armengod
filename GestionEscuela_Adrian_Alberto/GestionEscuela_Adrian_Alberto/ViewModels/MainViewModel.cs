@@ -7,8 +7,10 @@ using System.Windows.Input;
 
 namespace GestionEscuela_Adrian_Alberto.ViewModels
 {
+    // ViewModel de la ventana principal: CRUD de alumnos y envío a la aplicación 2
     public class MainViewModel : ViewModelBase
     {
+        // Listas que se muestran en el DataGrid, los ComboBox y los ListBox
         public ObservableCollection<Alumno> Alumnos { get; set; } = new ObservableCollection<Alumno>();
         public ObservableCollection<Curso> Cursos { get; set; } = new ObservableCollection<Curso>();
         public ObservableCollection<string> Notas { get; set; } = new ObservableCollection<string>();
@@ -16,6 +18,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         public List<string> Evaluaciones { get; set; } = new List<string> { "1ª Evaluación", "2ª Evaluación", "3ª Evaluación" };
 
 
+        // Alumno seleccionado en el DataGrid (SelectedItem)
         private Alumno? alumnoSeleccionado;
         public Alumno? AlumnoSeleccionado
         {
@@ -28,6 +31,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Propiedades enlazadas al formulario
         private string dni = "";
         public string Dni
         {
@@ -70,6 +74,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             set { cursoSeleccionado = value; OnPropertyChanged("CursoSeleccionado"); }
         }
 
+        // Evaluación elegida para calcular la media
         private string? evaluacionSeleccionada;
         public string? EvaluacionSeleccionada
         {
@@ -77,6 +82,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             set { evaluacionSeleccionada = value; OnPropertyChanged("EvaluacionSeleccionada"); }
         }
 
+        // Texto de la barra de estado
         private string mensaje = "";
         public string Mensaje
         {
@@ -85,6 +91,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Comandos de los botones y del menú
         public ICommand CargarCommand { get; }
         public ICommand NuevoCommand { get; }
         public ICommand GuardarCommand { get; }
@@ -94,6 +101,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         public ICommand ProfesoresCommand { get; }
         public ICommand SalirCommand { get; }
 
+        // Constructor: crea los comandos y carga los datos
         public MainViewModel()
         {
             CargarCommand = new RelayCommand(_ => Cargar());
@@ -110,6 +118,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Carga los cursos y los alumnos de la base de datos
         private void Cargar()
         {
             try
@@ -137,6 +146,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Pasa el alumno seleccionado al formulario y carga sus notas e informes
         private void RellenarFormulario()
         {
             Notas.Clear();
@@ -172,6 +182,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Carga los informes guardados del alumno
         private void CargarInformes(EscuelaContext db, int idAlumno)
         {
             Informes.Clear();
@@ -183,6 +194,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
         }
 
+        // Vacía el formulario para crear un alumno nuevo
         private void Limpiar()
         {
             AlumnoSeleccionado = null;
@@ -195,6 +207,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Comprueba los datos antes de guardar o modificar (idAlumno es 0 al crear)
         private bool Validar(int idAlumno)
         {
             if (Dni.Length != 9)
@@ -219,6 +232,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             }
 
             using var db = new EscuelaContext();
+            // El DNI no se puede repetir
             if (db.Alumnos.Any(a => a.Dni == Dni && a.Id != idAlumno))
             {
                 Mensaje = "Ya existe un alumno con ese DNI.";
@@ -228,6 +242,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
             return true;
         }
 
+        // Copia los datos del formulario al alumno
         private void PasarDatos(Alumno alumno)
         {
             alumno.Dni = Dni;
@@ -239,6 +254,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Crea un alumno nuevo
         private void Guardar()
         {
             if (!Validar(0))
@@ -264,6 +280,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Modifica el alumno seleccionado
         private void Modificar()
         {
             if (AlumnoSeleccionado == null)
@@ -295,6 +312,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Borra el alumno (sus notas e informes se borran por el ON DELETE CASCADE)
         private void Borrar()
         {
             if (AlumnoSeleccionado == null)
@@ -322,6 +340,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Envía las notas del alumno a la aplicación 2 y guarda el informe que devuelve
         private async void CalcularMedia()
         {
             if (AlumnoSeleccionado == null || EvaluacionSeleccionada == null)
@@ -344,6 +363,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
                     return;
                 }
 
+                // Creamos la solicitud con los datos del alumno y sus notas
                 Solicitud solicitud = new Solicitud
                 {
                     IdSolicitud = "SOL-" + DateTime.Now.ToString("yyyyMMddHHmmss"),
@@ -359,6 +379,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
                 Mensaje = "Enviando la solicitud a la aplicación 2...";
 
                 Emisor emisor = new Emisor("EscuelaTuberia");
+                // Se envía en otro hilo con Task.Run y await para que no se congele la ventana
                 Respuesta? respuesta = await Task.Run(() => emisor.EnviarYRecibir(solicitud));
 
                 if (respuesta == null)
@@ -373,6 +394,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
                     return;
                 }
 
+                // Si la respuesta es correcta se guarda en la tabla informes
                 Informe informe = new Informe
                 {
                     IdSolicitud = respuesta.IdSolicitud,
@@ -400,6 +422,7 @@ namespace GestionEscuela_Adrian_Alberto.ViewModels
         }
 
 
+        // Abre la ventana de profesores
         private void AbrirProfesores()
         {
             ProfesoresWindow ventana = new ProfesoresWindow();

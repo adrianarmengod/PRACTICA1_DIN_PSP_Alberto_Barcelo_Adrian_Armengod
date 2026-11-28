@@ -9,6 +9,7 @@
         WindowStartupLocation="CenterScreen">
 
     <DockPanel>
+        <!-- Menú -->
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="Archivo">
                 <MenuItem Header="Recargar datos" Command="{Binding CargarCommand}"/>
@@ -19,6 +20,7 @@
             </MenuItem>
         </Menu>
 
+        <!-- Cabecera con el logo -->
         <Border DockPanel.Dock="Top" Background="Khaki" Padding="10">
             <StackPanel Orientation="Horizontal">
                 <Image Source="/Images/Logo_Escuela.jpeg" Height="50" Margin="0,0,15,0"/>
@@ -26,6 +28,7 @@
             </StackPanel>
         </Border>
 
+        <!-- Barra de estado -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem Content="{Binding Mensaje}"/>
         </StatusBar>
@@ -41,6 +44,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
+            <!-- Lista de alumnos -->
             <GroupBox Grid.Row="0" Grid.RowSpan="3" Grid.Column="0" Header="Alumnos" Margin="0,0,10,0">
                 <DataGrid ItemsSource="{Binding Alumnos}" SelectedItem="{Binding AlumnoSeleccionado, Mode=TwoWay}"
                           AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" Margin="5">
@@ -55,6 +59,7 @@
                 </DataGrid>
             </GroupBox>
 
+            <!-- Formulario del alumno -->
             <GroupBox Grid.Row="0" Grid.Column="1" Header="Datos del alumno" Margin="0,0,0,10">
                 <StackPanel Margin="5">
                     <Grid>
@@ -97,6 +102,7 @@
                                   SelectedItem="{Binding CursoSeleccionado, Mode=TwoWay}"/>
                     </Grid>
 
+                    <!-- Botones del CRUD -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Content="Nuevo" Width="80" Margin="5" Command="{Binding NuevoCommand}"/>
                         <Button Content="Guardar" Width="80" Margin="5" Command="{Binding GuardarCommand}"/>
@@ -106,10 +112,12 @@
                 </StackPanel>
             </GroupBox>
 
+            <!-- Notas del alumno -->
             <GroupBox Grid.Row="1" Grid.Column="1" Header="Notas del alumno" Margin="0,0,0,10">
                 <ListBox ItemsSource="{Binding Notas}" Margin="5"/>
             </GroupBox>
 
+            <!-- Calcular la nota media con la aplicación 2 -->
             <GroupBox Grid.Row="2" Grid.Column="1" Header="Informes de la aplicación 2">
                 <DockPanel Margin="5">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">

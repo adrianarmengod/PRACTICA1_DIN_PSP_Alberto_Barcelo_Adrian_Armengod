@@ -8,6 +8,7 @@ namespace ServicioProcesamiento
         public MainWindow()
         {
             InitializeComponent();
+            // La ventana se enlaza con su ViewModel
             this.DataContext = new MainViewModel();
         }
     }

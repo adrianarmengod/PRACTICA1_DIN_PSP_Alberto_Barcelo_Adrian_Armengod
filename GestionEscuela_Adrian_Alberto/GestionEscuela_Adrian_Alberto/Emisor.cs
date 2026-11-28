@@ -5,6 +5,7 @@ using System.Text.Json;
 
 namespace GestionEscuela_Adrian_Alberto
 {
+    // Cliente de la tubería (Named Pipe): envía la solicitud a la aplicación 2 y recibe la respuesta
     public class Emisor
     {
         private readonly string _nombreTuberia;
@@ -12,6 +13,7 @@ namespace GestionEscuela_Adrian_Alberto
         private StreamReader? _reader;
         private StreamWriter? _writer;
 
+        // Mensaje de error si algo falla
         public string Error { get; set; } = "";
 
         public Emisor(string nombreTuberia)
@@ -19,6 +21,7 @@ namespace GestionEscuela_Adrian_Alberto
             _nombreTuberia = nombreTuberia;
         }
 
+        // Conecta, envía y recibe. Devuelve null si hay algún error
         public Respuesta? EnviarYRecibir(Solicitud solicitud)
         {
             Respuesta? respuesta = null;
@@ -49,6 +52,7 @@ namespace GestionEscuela_Adrian_Alberto
             return respuesta;
         }
 
+        // Se conecta a la tubería (espera como máximo 5 segundos)
         private void ConectarAlServidor()
         {
             _pipeClient = new NamedPipeClientStream(".", _nombreTuberia, PipeDirection.InOut);
@@ -58,6 +62,7 @@ namespace GestionEscuela_Adrian_Alberto
             _writer = new StreamWriter(_pipeClient) { AutoFlush = true };
         }
 
+        // Convierte la solicitud a JSON y la envía en una línea
         private void EnviarDatos(Solicitud solicitud)
         {
             string jsonParaEnviar = JsonSerializer.Serialize(solicitud);
@@ -66,6 +71,7 @@ namespace GestionEscuela_Adrian_Alberto
             GuardarArchivo("solicitud_enviada.json", JsonSerializer.Serialize(solicitud, OpcionesArchivo()));
         }
 
+        // Lee la respuesta y la convierte de JSON a objeto
         private Respuesta RecibirRespuesta()
         {
             string? jsonRespuesta = _reader!.ReadLine();
@@ -84,6 +90,7 @@ namespace GestionEscuela_Adrian_Alberto
             return respuesta;
         }
 
+        // Opciones para que el JSON del archivo se lea mejor
         private JsonSerializerOptions OpcionesArchivo()
         {
             JsonSerializerOptions opciones = new JsonSerializerOptions
@@ -93,12 +100,14 @@ namespace GestionEscuela_Adrian_Alberto
             return opciones;
         }
 
+        // Guarda el JSON en un archivo del escritorio
         private void GuardarArchivo(string nombreArchivo, string json)
         {
             string escritorio = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             File.WriteAllText(Path.Combine(escritorio, nombreArchivo), json);
         }
 
+        // Libera los recursos en orden inverso a su creación
         private void CerrarRecursos()
         {
             if (_writer != null)

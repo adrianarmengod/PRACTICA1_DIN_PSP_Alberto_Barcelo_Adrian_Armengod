@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace GestionEscuela_Adrian_Alberto.Models
 {
+    // Clase de la tabla profesores
     [Table("profesores")]
     public class Profesor
     {

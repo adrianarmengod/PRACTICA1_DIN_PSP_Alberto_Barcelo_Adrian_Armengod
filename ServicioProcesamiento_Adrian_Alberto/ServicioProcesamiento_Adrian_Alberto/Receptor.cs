@@ -3,6 +3,7 @@ using System.IO.Pipes;
 
 namespace ServicioProcesamiento
 {
+    // Servidor de la tubería (Named Pipe): recibe la solicitud de la aplicación 1 y responde
     public class Receptor
     {
         private readonly string _nombreTuberia;
@@ -15,6 +16,7 @@ namespace ServicioProcesamiento
             _nombreTuberia = nombreTuberia;
         }
 
+        // Crea la tubería y espera a que se conecte un cliente
         public void EsperarCliente()
         {
             _pipeServer = new NamedPipeServerStream(_nombreTuberia, PipeDirection.InOut);
@@ -24,6 +26,7 @@ namespace ServicioProcesamiento
             _writer = new StreamWriter(_pipeServer) { AutoFlush = true };
         }
 
+        // Lee el JSON que envía el cliente
         public string LeerDatos()
         {
             string? jsonRecibido = _reader!.ReadLine();
@@ -35,6 +38,7 @@ namespace ServicioProcesamiento
             return jsonRecibido;
         }
 
+        // Envía la respuesta y espera a que el cliente la lea
         public void EnviarRespuesta(string jsonRespuesta)
         {
             _writer!.WriteLine(jsonRespuesta);
@@ -42,6 +46,7 @@ namespace ServicioProcesamiento
             _pipeServer!.WaitForPipeDrain();
         }
 
+        // Libera los recursos en orden inverso a su creación
         public void CerrarRecursos()
         {
             if (_writer != null)
