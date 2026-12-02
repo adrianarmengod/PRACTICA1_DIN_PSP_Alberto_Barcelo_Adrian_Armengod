@@ -45,6 +45,8 @@ namespace ServicioProcesamiento.ViewModels
             VerDetalleCommand = new RelayCommand(_ => VerDetalle(), _ => PeticionSeleccionada != null);
             AcercaDeCommand = new RelayCommand(_ => AcercaDe());
             SalirCommand = new RelayCommand(_ => Application.Current.Shutdown());
+            ///salir .close, quitar shutdown
+      
 
             CargarRegistro();
 
